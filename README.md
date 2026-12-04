@@ -96,7 +96,26 @@ cp .env .env.local  # then replace placeholder values with real ones
 
 Also check [`wrangler.jsonc`](./apps/api/wrangler.jsonc) for Worker configuration and bindings.
 
-### 4. Start Development
+### 4. Initialize Database
+
+You need a running PostgreSQL database. The default `DATABASE_URL` in `.env` points to `postgres://postgres:postgres@localhost:5432/example`; to match it, start a local PostgreSQL in Docker:
+
+```bash
+docker run -d --name react-starter-kit-db -p 127.0.0.1:5432:5432 \
+  -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=example postgres:17
+```
+
+Or set `DATABASE_URL` and the two `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_*` variables in `.env.local` to your own database (e.g. a Neon dev branch). Then set up the schema:
+
+```bash
+bun db:push              # Push schema directly (quick dev setup)
+bun db:seed              # Seed with sample data (optional)
+bun db:studio            # Open database GUI
+```
+
+For production, use `bun db:migrate` to apply migrations instead of `db:push`.
+
+### 5. Start Development
 
 ```bash
 # Launch all apps in development mode (web, api, and app)
@@ -108,23 +127,13 @@ bun app:dev  # Main application
 bun api:dev  # API server
 ```
 
-### 5. Initialize Database
-
-Ensure `DATABASE_URL` is configured in your `.env.local` file, then set up the schema:
-
-```bash
-bun db:push              # Push schema directly (quick dev setup)
-bun db:seed              # Seed with sample data (optional)
-bun db:studio            # Open database GUI
-```
-
-For production, use `bun db:migrate` to apply migrations instead of `db:push`.
-
 | App            | URL                     |
 | -------------- | ----------------------- |
 | React app      | <http://localhost:5173> |
 | Marketing site | <http://localhost:4321> |
 | API server     | <http://localhost:8787> |
+
+With the placeholder `RESEND_API_KEY`, no email is sent; the sign-in code is printed in the `bun dev` console (`OTP code for <email>: ...`).
 
 ## Production Deployment
 
