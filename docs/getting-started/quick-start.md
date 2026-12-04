@@ -12,11 +12,14 @@ git clone -o seed -b main --single-branch \
 cd my-app && bun install && bun dev
 ```
 
+Sign-in also needs a database: see [Set Up the Database](#set-up-the-database).
+
 :::
 
 ## Prerequisites
 
 - **[Bun](https://bun.sh)** 1.3.0 or later
+- **[Docker](https://docs.docker.com/get-docker/)** for the local PostgreSQL database (or your own PostgreSQL)
 - A **[Cloudflare](https://dash.cloudflare.com/sign-up)** account (free tier works)
 
 ::: info Node.js Optional
@@ -70,11 +73,35 @@ git merge seed/main
 Review template updates carefully before merging – schema or config changes may need manual resolution.
 :::
 
+## Set Up the Database
+
+Sign-in and the API need PostgreSQL with the schema applied. The default `DATABASE_URL` in `.env` points to `postgres://postgres:postgres@localhost:5432/example`; to match it, start PostgreSQL in Docker:
+
+```bash
+cp -n .env .env.local   # skip if you already have one
+docker run -d --name react-starter-kit-db -p 127.0.0.1:5432:5432 \
+  -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=example postgres:17
+docker exec react-starter-kit-db sh -c \
+  'for i in $(seq 30); do pg_isready -h 127.0.0.1 -U postgres && exit; sleep 1; done; exit 1'
+```
+
+If your `.env.local` or `.env.dev.local` already sets `DATABASE_URL` or the `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_*` variables, remove them or point them at this container, since they override `.env`.
+
+To use your own database instead, set `DATABASE_URL` and the two `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_*` variables in `.env.local`. See [Database](/database/) for details.
+
+Either way, then push the schema:
+
+```bash
+bun db:push
+```
+
 ## Start the Dev Server
 
 ```bash
 bun dev
 ```
+
+With the placeholder `RESEND_API_KEY`, no email is sent; the sign-in code is printed in the `bun dev` console (`OTP code for <email>: ...`).
 
 This starts three services concurrently:
 

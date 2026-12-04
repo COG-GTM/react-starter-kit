@@ -41,7 +41,7 @@ export function createDb(hyperdrive: Hyperdrive) {
 ```
 
 ::: info
-In development, Wrangler's `getPlatformProxy()` emulates the Hyperdrive bindings locally, resolving them to your `DATABASE_URL`. Your code uses the same `HYPERDRIVE_CACHED` / `HYPERDRIVE_DIRECT` bindings in both environments – no conditional connection logic needed.
+In development, Wrangler's `getPlatformProxy()` emulates the Hyperdrive bindings locally, resolving them to the `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE_CACHED` / `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE_DIRECT` connection strings in your `.env` / `.env.local`. When you point `DATABASE_URL` at a different database, update those two as well. Your code uses the same `HYPERDRIVE_CACHED` / `HYPERDRIVE_DIRECT` bindings in both environments – no conditional connection logic needed.
 :::
 
 ## Commands

@@ -91,7 +91,7 @@ In development, `sendOTP()` also prints the code to the terminal for convenience
 OTP code for user@example.com: 482901
 ```
 
-A valid `RESEND_API_KEY` is still required – the console output supplements the email, it doesn't replace it.
+With a valid `RESEND_API_KEY` the email is sent as well. With the placeholder key from `.env`, delivery fails and logs a Resend error, but the printed code still works for sign-in.
 
 ## Adding a Template
 
