@@ -61,6 +61,7 @@ Each app deploys independently to Cloudflare Workers. The web worker routes `/ap
 ## Prerequisites
 
 - [Bun](https://bun.sh/) v1.3+ (replaces Node.js and npm)
+- [Docker](https://docs.docker.com/get-docker/) to run the local PostgreSQL database (or your own PostgreSQL)
 - [VS Code](https://code.visualstudio.com/) with our [recommended extensions](.vscode/extensions.json)
 - [React Developer Tools](https://chrome.google.com/webstore/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi?hl=en) browser extension (recommended)
 - [Cloudflare account](https://dash.cloudflare.com/sign-up) for deployment

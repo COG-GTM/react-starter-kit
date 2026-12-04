@@ -19,6 +19,7 @@ Sign-in also needs a database: see [Set Up the Database](#set-up-the-database).
 ## Prerequisites
 
 - **[Bun](https://bun.sh)** 1.3.0 or later
+- **[Docker](https://docs.docker.com/get-docker/)** for the local PostgreSQL database (or your own PostgreSQL)
 - A **[Cloudflare](https://dash.cloudflare.com/sign-up)** account (free tier works)
 
 ::: info Node.js Optional
