@@ -103,6 +103,9 @@ You need a running PostgreSQL database. The default `DATABASE_URL` in `.env` poi
 ```bash
 docker run -d --name react-starter-kit-db -p 127.0.0.1:5432:5432 \
   -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=example postgres:17
+
+# Wait until it accepts connections
+until docker exec react-starter-kit-db pg_isready -h 127.0.0.1 -U postgres; do sleep 1; done
 ```
 
 Or set `DATABASE_URL` and the two `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_*` variables in `.env.local` to your own database (e.g. a Neon dev branch). Then set up the schema:
@@ -110,7 +113,7 @@ Or set `DATABASE_URL` and the two `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING
 ```bash
 bun db:push              # Push schema directly (quick dev setup)
 bun db:seed              # Seed with sample data (optional)
-bun db:studio            # Open database GUI
+bun db:studio            # Open database GUI (keeps running; use another terminal)
 ```
 
 For production, use `bun db:migrate` to apply migrations instead of `db:push`.
