@@ -80,7 +80,8 @@ Sign-in and the API need PostgreSQL with the schema applied. The default `DATABA
 cp -n .env .env.local   # skip if you already have one
 docker run -d --name react-starter-kit-db -p 127.0.0.1:5432:5432 \
   -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=example postgres:17
-for i in $(seq 30); do docker exec react-starter-kit-db pg_isready -h 127.0.0.1 -U postgres && break; sleep 1; done
+docker exec react-starter-kit-db sh -c \
+  'for i in $(seq 30); do pg_isready -h 127.0.0.1 -U postgres && exit; sleep 1; done; exit 1'
 ```
 
 To use your own database instead, set `DATABASE_URL` and the two `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_*` variables in `.env.local`. See [Database](/database/) for details.
