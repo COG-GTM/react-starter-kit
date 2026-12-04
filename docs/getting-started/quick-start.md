@@ -74,17 +74,22 @@ Review template updates carefully before merging – schema or config changes ma
 
 ## Set Up the Database
 
-Sign-in and the API need PostgreSQL with the schema applied. The default `DATABASE_URL` in `.env` points to `postgres://postgres:postgres@localhost:5432/example`; to match it, start PostgreSQL in Docker and push the schema:
+Sign-in and the API need PostgreSQL with the schema applied. The default `DATABASE_URL` in `.env` points to `postgres://postgres:postgres@localhost:5432/example`; to match it, start PostgreSQL in Docker:
 
 ```bash
-cp .env .env.local
+cp -n .env .env.local   # skip if you already have one
 docker run -d --name react-starter-kit-db -p 127.0.0.1:5432:5432 \
   -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=example postgres:17
-until docker exec react-starter-kit-db pg_isready -h 127.0.0.1 -U postgres; do sleep 1; done
-bun db:push
+for i in $(seq 30); do docker exec react-starter-kit-db pg_isready -h 127.0.0.1 -U postgres && break; sleep 1; done
 ```
 
 To use your own database instead, set `DATABASE_URL` and the two `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_*` variables in `.env.local`. See [Database](/database/) for details.
+
+Either way, then push the schema:
+
+```bash
+bun db:push
+```
 
 ## Start the Dev Server
 
