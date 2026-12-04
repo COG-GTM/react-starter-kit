@@ -84,6 +84,8 @@ docker exec react-starter-kit-db sh -c \
   'for i in $(seq 30); do pg_isready -h 127.0.0.1 -U postgres && exit; sleep 1; done; exit 1'
 ```
 
+If your `.env.local` already sets `DATABASE_URL` or the `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_*` variables, remove them or point them at this container, since they override `.env`.
+
 To use your own database instead, set `DATABASE_URL` and the two `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_*` variables in `.env.local`. See [Database](/database/) for details.
 
 Either way, then push the schema:
