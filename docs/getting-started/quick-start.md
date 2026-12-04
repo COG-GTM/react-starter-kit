@@ -12,6 +12,8 @@ git clone -o seed -b main --single-branch \
 cd my-app && bun install && bun dev
 ```
 
+Sign-in also needs a database: see [Set Up the Database](#set-up-the-database).
+
 :::
 
 ## Prerequisites
@@ -70,11 +72,27 @@ git merge seed/main
 Review template updates carefully before merging – schema or config changes may need manual resolution.
 :::
 
+## Set Up the Database
+
+Sign-in and the API need PostgreSQL with the schema applied. The default `DATABASE_URL` in `.env` points to `postgres://postgres:postgres@localhost:5432/example`; to match it, start PostgreSQL in Docker and push the schema:
+
+```bash
+cp .env .env.local
+docker run -d --name react-starter-kit-db -p 127.0.0.1:5432:5432 \
+  -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=example postgres:17
+until docker exec react-starter-kit-db pg_isready -h 127.0.0.1 -U postgres; do sleep 1; done
+bun db:push
+```
+
+To use your own database instead, set `DATABASE_URL` and the two `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_*` variables in `.env.local`. See [Database](/database/) for details.
+
 ## Start the Dev Server
 
 ```bash
 bun dev
 ```
+
+With the placeholder `RESEND_API_KEY`, no email is sent; the sign-in code is printed in the `bun dev` console (`OTP code for <email>: ...`).
 
 This starts three services concurrently:
 

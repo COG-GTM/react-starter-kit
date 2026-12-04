@@ -36,7 +36,9 @@ Before starting work on a significant change, open an issue to discuss your prop
    bun install
    ```
 
-3. Start the development server:
+3. Set up a local database (PostgreSQL and `bun db:push`) as described in [Initialize Database](../README.md#4-initialize-database).
+
+4. Start the development server:
 
    ```bash
    bun dev                # Start all apps (web + api + app)
@@ -47,7 +49,7 @@ Before starting work on a significant change, open an issue to discuss your prop
    bun api:dev            # API server
    ```
 
-4. Verify your setup:
+5. Verify your setup:
 
    ```bash
    bun test               # Run tests (Vitest)
